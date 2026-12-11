@@ -1,16 +1,32 @@
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react'
+import { ArrowUp, Mail, Phone, MapPin, ExternalLink } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/animate-ui/components/animate/tooltip'
 
-interface ContactSectionProps {
-    fundingSource?: string
+interface WorkshopResource {
+    title: string
+    subtitle: string
+    href: string
 }
 
-export function ContactSection({ fundingSource = 'ICMR' }: ContactSectionProps) {
+interface ContactSectionProps {
+    fundingSource?: string
+    /** Links shown in the Workshop Resources box. */
+    resources?: WorkshopResource[]
+}
+
+const defaultResources: WorkshopResource[] = [
+    { title: 'Resource Cockpit', subtitle: 'Access for registered users', href: 'https://hpcpit.pranjal.work' },
+    { title: 'Download Brochure', subtitle: 'Workshop details & information', href: 'https://www.canva.com/design/DAG3bQ0I9B8/2Q5S6W9e0Kj2ofaOqeMeYw/view?utm_content=DAG3bQ0I9B8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdaf0b68eab' },
+    { title: 'View Full Schedule', subtitle: 'Complete 5-day program', href: 'https://dub.sh/nOwquyu' },
+    { title: 'Hands-on Sessions', subtitle: 'Google Colab notebooks', href: 'https://colab.research.google.com/drive/11QNwa9I-VOk8Wg-VBxcPVycLqCxYqAFq?usp=sharing' },
+    { title: 'Sandbox.bio', subtitle: 'Interactive browser-based tutorials', href: 'https://sandbox.bio' },
+]
+
+export function ContactSection({ fundingSource = 'ICMR', resources = defaultResources }: ContactSectionProps) {
     return (
         <section id="contact" className="py-24 bg-background">
             <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -91,55 +107,17 @@ export function ContactSection({ fundingSource = 'ICMR' }: ContactSectionProps) 
                             <h3 className="text-2xl font-bold mb-6">Workshop Resources</h3>
 
                             <div className="space-y-4">
-                                <Button asChild variant="outline" className="w-full justify-between h-auto py-4">
-                                    <a href="https://hpcpit.pranjal.work" target="_blank" rel="noopener noreferrer">
-                                        <div className="text-left">
-                                            <p className="font-semibold">Resource Cockpit</p>
-                                            <p className="text-xs text-muted-foreground">Access for registered users</p>
-                                        </div>
-                                        <ExternalLink className="size-4" />
-                                    </a>
-                                </Button>
-
-                                <Button asChild variant="outline" className="w-full justify-between h-auto py-4">
-                                    <a href="https://www.canva.com/design/DAG3bQ0I9B8/2Q5S6W9e0Kj2ofaOqeMeYw/view?utm_content=DAG3bQ0I9B8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdaf0b68eab" target="_blank" rel="noopener noreferrer">
-                                        <div className="text-left">
-                                            <p className="font-semibold">Download Brochure</p>
-                                            <p className="text-xs text-muted-foreground">Workshop details & information</p>
-                                        </div>
-                                        <ExternalLink className="size-4" />
-                                    </a>
-                                </Button>
-
-                                <Button asChild variant="outline" className="w-full justify-between h-auto py-4">
-                                    <a href="https://dub.sh/nOwquyu" target="_blank" rel="noopener noreferrer">
-                                        <div className="text-left">
-                                            <p className="font-semibold">View Full Schedule</p>
-                                            <p className="text-xs text-muted-foreground">Complete 5-day program</p>
-                                        </div>
-                                        <ExternalLink className="size-4" />
-                                    </a>
-                                </Button>
-
-                                <Button asChild variant="outline" className="w-full justify-between h-auto py-4">
-                                    <a href="https://colab.research.google.com/drive/11QNwa9I-VOk8Wg-VBxcPVycLqCxYqAFq?usp=sharing" target="_blank" rel="noopener noreferrer">
-                                        <div className="text-left">
-                                            <p className="font-semibold">Hands-on Sessions</p>
-                                            <p className="text-xs text-muted-foreground">Google Colab notebooks</p>
-                                        </div>
-                                        <ExternalLink className="size-4" />
-                                    </a>
-                                </Button>
-
-                                <Button asChild variant="outline" className="w-full justify-between h-auto py-4">
-                                    <a href="https://sandbox.bio" target="_blank" rel="noopener noreferrer">
-                                        <div className="text-left flex-1 min-w-0">
-                                            <p className="font-semibold">Sandbox.bio</p>
-                                            <p className="text-xs text-muted-foreground truncate">Interactive browser-based tutorials</p>
-                                        </div>
-                                        <ExternalLink className="size-4 shrink-0 ml-2" />
-                                    </a>
-                                </Button>
+                                {resources.map((resource) => (
+                                    <Button key={resource.title} asChild variant="outline" className="w-full justify-between h-auto py-4">
+                                        <a href={resource.href} {...(resource.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                                            <div className="text-left">
+                                                <p className="font-semibold">{resource.title}</p>
+                                                <p className="text-xs text-muted-foreground">{resource.subtitle}</p>
+                                            </div>
+                                            {resource.href.startsWith('#') ? <ArrowUp className="size-4" /> : <ExternalLink className="size-4" />}
+                                        </a>
+                                    </Button>
+                                ))}
                             </div>
                         </CardContent>
                     </Card>

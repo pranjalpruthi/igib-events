@@ -9,14 +9,27 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/comp
 
 const events = [
     {
+        title: "Genomics and Molecular Technologies for Industrial Applications",
+        subtitle: "Hands-on Bioinformatics Workshop",
+        date: "Dec 14-31, 2026",
+        mode: "In-Person",
+        modeIcon: MapPin,
+        location: "CSIR-IGIB, Delhi",
+        status: "Upcoming",
+        statusColor: "bg-cyan-600",
+        description: "Advanced training course covering DNA extraction and QC, library preparation and sequencing, and NGS data analysis and interpretation.",
+        link: "/events/dec-2026",
+        gradient: "from-cyan-500 to-blue-500"
+    },
+    {
         title: "Advanced Bioinformatics Skill Development Program",
         subtitle: "Two Weeks Skill India Training Workshop",
         date: "Mar 16-27, 2026",
         mode: "In-Person",
         modeIcon: MapPin,
         location: "CSIR-IGIB, Delhi",
-        status: "Upcoming",
-        statusColor: "bg-purple-600",
+        status: "Completed",
+        statusColor: "bg-gray-500",
         description: "From Data to Discovery: Skills for the Genomic Era. Comprehensive 14-day advanced training.",
         link: "/events/march-2026-advanced",
         gradient: "from-purple-500 to-indigo-500"
@@ -28,8 +41,8 @@ const events = [
         mode: "In-Person",
         modeIcon: MapPin,
         location: "CSIR-IGIB, Delhi",
-        status: "Upcoming",
-        statusColor: "bg-emerald-600",
+        status: "Completed",
+        statusColor: "bg-gray-500",
         description: "Pathogen genomics, metagenomics, and antimicrobial resistance surveillance training with expert faculty.",
         link: "/events/march-2026",
         gradient: "from-emerald-500 to-teal-500"

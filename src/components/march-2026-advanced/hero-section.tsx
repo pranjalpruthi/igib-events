@@ -103,8 +103,8 @@ export function HeroSection2026Advanced() {
                         </motion.div>
 
                         <motion.div variants={sectionVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Button size="lg" className="w-full sm:w-auto h-12 px-8 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-lg shadow-purple-500/20 transition-all">
-                                Register Now (Coming Soon)
+                            <Button disabled size="lg" className="w-full sm:w-auto h-12 px-8 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-lg shadow-purple-500/20 transition-all">
+                                Workshop Completed
                             </Button>
                             <Button size="lg" variant="outline" className="w-full sm:w-auto h-12 px-8 rounded-full border-muted-foreground/20 backdrop-blur-md hover:bg-muted/50 transition-all p-0">
                                 <a href="#schedule" className="w-full h-full flex items-center justify-center px-8">
