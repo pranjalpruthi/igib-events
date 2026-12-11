@@ -5,8 +5,6 @@ import { Calendar, CalendarPlus } from 'lucide-react'
 
 interface DaySchedule {
     date: string
-    /** YYYYMMDD, used for the calendar button. */
-    calendarDate: string
     /** Leave `title` out to show the day as "To be updated". */
     title?: string
     instructors?: string
@@ -16,7 +14,6 @@ interface DaySchedule {
 const scheduleData: DaySchedule[] = [
     {
         date: 'Monday, 14 December',
-        calendarDate: '20261214',
         title: 'Setup and Environment Installation',
         instructors: 'Fabiha and Lab Team',
         topics: [
@@ -27,41 +24,28 @@ const scheduleData: DaySchedule[] = [
             'Installing and verifying the toolset, with a troubleshooting clinic for failed installs',
         ],
     },
-    { date: 'Tuesday, 15 December', calendarDate: '20261215' },
-    { date: 'Wednesday, 16 December', calendarDate: '20261216' },
-    { date: 'Thursday, 17 December', calendarDate: '20261217' },
-    { date: 'Friday, 18 December', calendarDate: '20261218' },
-    { date: 'Monday, 21 December', calendarDate: '20261221' },
-    { date: 'Tuesday, 22 December', calendarDate: '20261222' },
-    { date: 'Wednesday, 23 December', calendarDate: '20261223' },
-    { date: 'Thursday, 24 December', calendarDate: '20261224' },
-    { date: 'Monday, 28 December', calendarDate: '20261228' },
+    { date: 'Tuesday, 15 December' },
+    { date: 'Wednesday, 16 December' },
+    { date: 'Thursday, 17 December' },
+    { date: 'Friday, 18 December' },
+    { date: 'Monday, 21 December' },
+    { date: 'Tuesday, 22 December' },
+    { date: 'Wednesday, 23 December' },
+    { date: 'Thursday, 24 December' },
+    { date: 'Monday, 28 December' },
 ]
 
-const WORKSHOP_NAME = 'Genomics and Molecular Technologies - Hands-on Bioinformatics Workshop'
-
-function googleCalendarUrl(text: string, dates: string, details: string) {
-    return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-        action: 'TEMPLATE',
-        text,
-        dates,
-        ctz: 'Asia/Kolkata',
-        details,
-        location: 'CSIR-IGIB, Delhi',
-    }).toString()
-}
-
-// All-day event; Google Calendar treats the end date as exclusive.
-const workshopCalendarUrl = googleCalendarUrl(WORKSHOP_NAME, '20261214/20270101', 'Skill India Training Workshop')
-
-// Sessions run 9:30 AM - 5:00 PM IST.
-function dayCalendarUrl(day: DaySchedule) {
-    return googleCalendarUrl(
-        `${day.title} - Skill India Workshop`,
-        `${day.calendarDate}T093000/${day.calendarDate}T170000`,
-        [WORKSHOP_NAME, '', ...(day.topics ?? []).map((topic) => `- ${topic}`)].join('\n'),
-    )
-}
+// One repeating event, 9:30 AM - 5:00 PM IST, on the training days only (no weekends or 25 December).
+// Keep the day numbers and COUNT in step with scheduleData.
+const googleCalendarUrl = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Genomics and Molecular Technologies - Hands-on Bioinformatics Workshop',
+    dates: '20261214T093000/20261214T170000',
+    ctz: 'Asia/Kolkata',
+    recur: 'RRULE:FREQ=MONTHLY;BYMONTHDAY=14,15,16,17,18,21,22,23,24,28;COUNT=10',
+    details: 'Skill India Training Workshop\nhttps://igib-events.vercel.app/events/dec-2026',
+    location: 'CSIR-IGIB, Delhi',
+}).toString()
 
 function DayHeading({ day }: { day: DaySchedule }) {
     return (
@@ -90,7 +74,7 @@ export function ScheduleSection2026Dec() {
                         Hands-on training in genomics, molecular technologies and bioinformatics
                     </p>
                     <Button variant="outline" size="sm" className="gap-2 mt-4" asChild>
-                        <a href={workshopCalendarUrl} target="_blank" rel="noopener noreferrer">
+                        <a href={googleCalendarUrl} target="_blank" rel="noopener noreferrer">
                             <CalendarPlus className="size-4 text-cyan-500" />
                             <span>Add to Google Calendar</span>
                         </a>
@@ -113,12 +97,6 @@ export function ScheduleSection2026Dec() {
                                         </li>
                                     ))}
                                 </ul>
-                                <Button variant="outline" size="sm" className="gap-2 mt-6" asChild>
-                                    <a href={dayCalendarUrl(day)} target="_blank" rel="noopener noreferrer">
-                                        <CalendarPlus className="size-4 text-cyan-500" />
-                                        <span>Add this day to Google Calendar</span>
-                                    </a>
-                                </Button>
                             </AccordionContent>
                         </AccordionItem>
                     ) : (
