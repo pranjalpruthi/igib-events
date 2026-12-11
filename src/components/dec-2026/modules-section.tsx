@@ -24,6 +24,7 @@ const modules: Module[] = [
         topics: ['Welcome and programme overview', 'Miniconda and conda environments', 'Installing and verifying the toolset'],
         tools: ['Miniconda', 'Bioconda', 'Bash'],
         instructors: 'Fabiha and Lab Team',
+        githubLink: 'https://github.com/igibworks/skill-workshop-dec-2026/tree/main/14th_Setup_Installation',
     },
     { label: 'Module 1', dates: '15 - 17 Dec' },
     { label: 'Module 2', dates: '18 & 21 Dec' },

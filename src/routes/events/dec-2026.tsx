@@ -7,7 +7,7 @@ import { MobileDock } from '@/components/mobile-dock'
 
 const resources = [
     { title: 'View Full Schedule', subtitle: 'December 14 - 31, 2026', href: '#schedule' },
-    { title: 'GitHub Repositories', subtitle: 'Code and materials from BioinformaticsOnLine', href: 'https://github.com/BioinformaticsOnLine' },
+    { title: 'GitHub Repository', subtitle: 'Workshop materials for each day', href: 'https://github.com/igibworks/skill-workshop-dec-2026' },
 ]
 
 export const Route = createFileRoute('/events/dec-2026')({
