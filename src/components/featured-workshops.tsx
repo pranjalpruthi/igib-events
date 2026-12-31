@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Calendar, MapPin, Video, ArrowRight } from 'lucide-react'
+import { Calendar, Laptop, MapPin, Video, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -8,6 +8,19 @@ import MatrixText from '@/components/kokonutui/matrix-text'
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/animate-ui/components/animate/tooltip'
 
 const events = [
+    {
+        title: "Basic Bioinformatics Skill Development Program",
+        subtitle: "One-Week Skill India Training Workshop",
+        date: "Jan 4-10, 2027",
+        mode: "Hands-on",
+        modeIcon: Laptop,
+        location: "CSIR-IGIB",
+        status: "Upcoming",
+        statusColor: "bg-cyan-600",
+        description: "Hands-on training in Linux and Bash, NGS quality control, genome assembly and annotation, variant calling, antimicrobial resistance and gene enrichment analysis.",
+        link: "/events/jan-2027",
+        gradient: "from-blue-500 to-cyan-500"
+    },
     {
         title: "Genomics and Molecular Technologies for Industrial Applications",
         subtitle: "Hands-on Bioinformatics Workshop",
