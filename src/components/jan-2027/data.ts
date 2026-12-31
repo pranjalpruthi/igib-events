@@ -3,6 +3,7 @@ import { BarChart3, Bug, Cpu, Dna, GitCompare, Microscope, Terminal } from 'luci
 export const WORKSHOP_TITLE = 'One-Week Basic Bioinformatics Skill Development Program'
 export const WORKSHOP_DATES = 'Jan 4-8, 2027'
 export const WORKSHOP_TIME = '10:00 AM – 4:00 PM'
+export const DATA_REPO_URL = 'https://drive.google.com/drive/folders/1CG224gb57_qzC2haj6GPhRjb0a4lke6y?usp=drive_link'
 export const WORKSHOP_URL = 'https://igib-events.vercel.app/events/jan-2027'
 
 export interface Resources {
