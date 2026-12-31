@@ -10,8 +10,8 @@ import { MobileDock } from '@/components/mobile-dock'
 const resources = [
     { title: 'View Full Schedule', subtitle: 'January 4 - 8, 2027', href: '#schedule' },
     { title: 'Data Repository', subtitle: 'Workshop data on Google Drive', href: DATA_REPO_URL },
-    { title: 'February 2026 Workshop', subtitle: 'Slides and notebooks from the previous edition', href: '/events/feb-2026' },
-    { title: 'Sandbox.bio', subtitle: 'Interactive browser-based tutorials', href: 'https://sandbox.bio' },
+    { title: 'February 2026 Workshop', subtitle: 'Slides and notebooks', href: '/events/feb-2026' },
+    { title: 'Sandbox.bio', subtitle: 'Browser-based tutorials', href: 'https://sandbox.bio' },
 ]
 
 export const Route = createFileRoute('/events/jan-2027')({
