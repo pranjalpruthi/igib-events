@@ -16,6 +16,8 @@ interface ContactSectionProps {
     fundingSource?: string
     /** Links shown in the Workshop Resources box. */
     resources?: WorkshopResource[]
+    /** Heading above the campus address, e.g. 'Address' for online workshops. */
+    addressLabel?: string
 }
 
 const defaultResources: WorkshopResource[] = [
@@ -26,7 +28,7 @@ const defaultResources: WorkshopResource[] = [
     { title: 'Sandbox.bio', subtitle: 'Interactive browser-based tutorials', href: 'https://sandbox.bio' },
 ]
 
-export function ContactSection({ fundingSource = 'ICMR', resources = defaultResources }: ContactSectionProps) {
+export function ContactSection({ fundingSource = 'ICMR', resources = defaultResources, addressLabel = 'Venue' }: ContactSectionProps) {
     return (
         <section id="contact" className="py-24 bg-background">
             <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -77,7 +79,7 @@ export function ContactSection({ fundingSource = 'ICMR', resources = defaultReso
                                 <div className="flex items-start gap-4">
                                     <MapPin className="size-5 text-primary mt-1 shrink-0" />
                                     <div>
-                                        <p className="font-semibold">Venue</p>
+                                        <p className="font-semibold">{addressLabel}</p>
                                         <p className="text-muted-foreground">
                                             CSIR- Institute of Genomics and Integrative Biology<br />
                                             Mathura Road Campus<br />

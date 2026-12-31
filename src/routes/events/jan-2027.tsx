@@ -7,7 +7,7 @@ import { ContactSection, Footer } from '@/components/contact-section'
 import { MobileDock } from '@/components/mobile-dock'
 
 const resources = [
-    { title: 'View Full Schedule', subtitle: 'January 4 - 10, 2027', href: '#schedule' },
+    { title: 'View Full Schedule', subtitle: 'January 4 - 8, 2027', href: '#schedule' },
     { title: 'February 2026 Workshop', subtitle: 'Slides and notebooks from the previous edition', href: '/events/feb-2026' },
     { title: 'Sandbox.bio', subtitle: 'Interactive browser-based tutorials', href: 'https://sandbox.bio' },
 ]
@@ -43,7 +43,7 @@ function Jan2027Workshop() {
                     <ModulesSection2027Jan />
                     <ScheduleSection2027Jan />
                     <SpeakersSection2027Jan />
-                    <ContactSection fundingSource="Skill India Project (IGIB)" resources={resources} />
+                    <ContactSection fundingSource="Skill India Project (IGIB)" resources={resources} addressLabel="Address" />
                     <Footer />
                 </div>
             </div>

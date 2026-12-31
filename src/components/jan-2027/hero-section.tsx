@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { BookOpen, Calendar, ChevronRight, Clock, Home, Laptop, Mail, Users } from 'lucide-react'
+import { BookOpen, Calendar, ChevronRight, Clock, Home, Mail, Users, Video } from 'lucide-react'
 import { motion } from 'motion/react'
 import { HeroHeader } from '@/components/header'
 import { CreepyButton } from '@/components/ui/creepy-button'
@@ -15,7 +15,7 @@ const menuItems = [
 
 const facts = [
     { icon: Calendar, title: 'Dates', value: WORKSHOP_DATES },
-    { icon: Laptop, title: 'Hands-on', value: 'Google Colab' },
+    { icon: Video, title: 'Mode', value: 'Online' },
     { icon: Clock, title: 'Time', value: WORKSHOP_TIME },
 ]
 
@@ -41,7 +41,7 @@ export function HeroSection2027Jan() {
                 >
                     <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/80 backdrop-blur-sm px-4 py-1.5 text-xs font-medium">
                         <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-                        <span>SKILL INDIA · BIOINFORMATICS</span>
+                        <span>SKILL INDIA · BIOINFORMATICS · ONLINE</span>
                     </div>
 
                     <h1 className="text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl">

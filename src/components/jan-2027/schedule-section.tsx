@@ -8,14 +8,18 @@ import { cn } from '@/lib/utils'
 import { schedule, speakers, WORKSHOP_DATES, WORKSHOP_TIME, WORKSHOP_TITLE, WORKSHOP_URL, type Day, type Session, type Speaker } from './data'
 import { ResourceButtons } from './resource-buttons'
 
-// All-day event, 4-10 January. Calendar end dates are exclusive.
-const START_DATE = '20270104'
-const END_DATE = '20270111'
+// 10:00 AM - 4:00 PM IST in UTC, repeated daily for each day of the schedule.
+const START = '20270104T043000Z'
+const END = '20270104T103000Z'
+const RECURRENCE = `RRULE:FREQ=DAILY;COUNT=${schedule.length}`
 
 const googleCalendarUrl = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
     action: 'TEMPLATE',
     text: WORKSHOP_TITLE,
-    dates: `${START_DATE}/${END_DATE}`,
+    dates: `${START}/${END}`,
+    ctz: 'Asia/Kolkata',
+    recur: RECURRENCE,
+    location: 'Online',
     details: WORKSHOP_URL,
 }).toString()
 
@@ -27,8 +31,10 @@ const icsContent = [
     'UID:jan-2027@igib-events.vercel.app',
     'DTSTAMP:20261231T000000Z',
     `SUMMARY:${WORKSHOP_TITLE}`,
-    `DTSTART;VALUE=DATE:${START_DATE}`,
-    `DTEND;VALUE=DATE:${END_DATE}`,
+    `DTSTART:${START}`,
+    `DTEND:${END}`,
+    RECURRENCE,
+    'LOCATION:Online',
     `URL:${WORKSHOP_URL}`,
     'END:VEVENT',
     'END:VCALENDAR',
@@ -39,7 +45,7 @@ const speakerName = (session: Session) => session.speaker ? speakers[session.spe
 
 const scheduleText = [
     `*${WORKSHOP_TITLE}*`,
-    WORKSHOP_DATES,
+    `${WORKSHOP_DATES}, ${WORKSHOP_TIME} IST, Online`,
     ...schedule.flatMap((day) => [
         '',
         `*${day.day} (${day.date}): ${day.title}*`,
@@ -144,7 +150,7 @@ export function ScheduleSection2027Jan() {
                     <Badge className="mb-3 bg-primary/10 text-primary border-primary/20">{WORKSHOP_DATES}</Badge>
                     <h2 className="text-2xl font-bold md:text-3xl">Training Schedule</h2>
                     <p className="mt-2 text-sm text-muted-foreground">
-                        Two sessions a day, {schedule[0].date} to {schedule[schedule.length - 1].date} • Timings: {WORKSHOP_TIME.toLowerCase()}
+                        Online • {WORKSHOP_TIME} IST daily • Two sessions a day
                     </p>
                     <ScheduleActions />
                 </div>

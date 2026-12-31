@@ -1,9 +1,8 @@
 import { BarChart3, Bug, Cpu, Dna, GitCompare, Microscope, Terminal } from 'lucide-react'
 
 export const WORKSHOP_TITLE = 'One-Week Basic Bioinformatics Skill Development Program'
-export const WORKSHOP_DATES = 'Jan 4-10, 2027'
-/** Update once the daily timings are announced. */
-export const WORKSHOP_TIME = 'To be announced'
+export const WORKSHOP_DATES = 'Jan 4-8, 2027'
+export const WORKSHOP_TIME = '10:00 AM – 4:00 PM'
 export const WORKSHOP_URL = 'https://igib-events.vercel.app/events/jan-2027'
 
 export interface Resources {
@@ -24,6 +23,7 @@ export interface Speaker {
 export const speakers = {
     shreya: {
         name: 'Shreya',
+        role: 'PhD Researcher',
         session: 'Linux Fundamentals, Bash Scripting',
     },
     mukul: {
