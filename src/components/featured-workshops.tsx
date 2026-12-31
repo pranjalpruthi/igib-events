@@ -28,8 +28,8 @@ const events = [
         mode: "In-Person",
         modeIcon: MapPin,
         location: "CSIR-IGIB, Delhi",
-        status: "Upcoming",
-        statusColor: "bg-cyan-600",
+        status: "Completed",
+        statusColor: "bg-gray-500",
         description: "Advanced training course covering DNA extraction and QC, library preparation and sequencing, and NGS data analysis and interpretation.",
         link: "/events/dec-2026",
         gradient: "from-cyan-500 to-blue-500"
