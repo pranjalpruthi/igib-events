@@ -9,14 +9,27 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/comp
 
 const events = [
     {
+        title: "Basic Bioinformatics Skill Development Program",
+        subtitle: "One-Week Skill India Training Workshop",
+        date: "Jan 4-8, 2027",
+        mode: "Online",
+        modeIcon: Video,
+        location: "Virtual",
+        status: "Upcoming",
+        statusColor: "bg-cyan-600",
+        description: "Hands-on training in Linux and Bash, NGS quality control, genome assembly and annotation, variant calling, antimicrobial resistance and gene enrichment analysis.",
+        link: "/events/jan-2027",
+        gradient: "from-blue-500 to-cyan-500"
+    },
+    {
         title: "Genomics and Molecular Technologies for Industrial Applications",
         subtitle: "Hands-on Bioinformatics Workshop",
         date: "Dec 14-31, 2026",
         mode: "In-Person",
         modeIcon: MapPin,
         location: "CSIR-IGIB, Delhi",
-        status: "Upcoming",
-        statusColor: "bg-cyan-600",
+        status: "Completed",
+        statusColor: "bg-gray-500",
         description: "Advanced training course covering DNA extraction and QC, library preparation and sequencing, and NGS data analysis and interpretation.",
         link: "/events/dec-2026",
         gradient: "from-cyan-500 to-blue-500"
